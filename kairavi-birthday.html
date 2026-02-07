@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kairavi!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ffe4e1, #fff0f5);
+            font-family: 'Dancing Script', cursive;
+            color: #ff1493;
+            overflow-x: hidden;
+        }
+
+        /* Gift opening screen */
+        #gift-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: url('https://everytexture.com/wp-content/uploads/2021/03/everytexture.com-stock-paper-texture-00127-1024x768.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+            cursor: pointer;
+        }
+
+        .ribbon {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            transition: all 1.5s ease;
+        }
+
+        .ribbon-vertical {
+            width: 15vw;
+            height: 120%;
+            left: 50%;
+            top: -10%;
+            transform: translateX(-50%);
+        }
+
+        .ribbon-horizontal {
+            height: 15vw;
+            width: 120%;
+            top: 50%;
+            left: -10%;
+            transform: translateY(-50%);
+        }
+
+        .bow {
+            position: absolute;
+            width: 40vw;
+            max-width: 350px;
+            height: 40vw;
+            max-height: 350px;
+            background: url('https://img.freepik.com/premium-psd/white-satin-ribbon-wrapping-isolated-transparent-background_653045-1225.jpg') no-repeat center/contain;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            transition: all 1.5s ease;
+            cursor: pointer;
+        }
+
+        #tap-text {
+            position: absolute;
+            bottom: 10%;
+            font-size: 24px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* Main content */
+        #main-content {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 60px;
+            margin: 30px 0;
+            color: #ff1493;
+            text-shadow: 3px 3px 6px rgba(255,105,180,0.4);
+        }
+
+        #video-container {
+            max-width: 85%;
+            margin: 20px auto;
+            border: 8px solid #ff69b4;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255,20,147,0.3);
+        }
+
+        video {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .decorative-lilies {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 15px 0;
+        }
+
+        .decorative-lilies img {
+            width: 100px;
+            opacity: 0.8;
+        }
+
+        /* Minimal left-aligned list */
+        .list-section {
+            margin: 40px 5% 40px 10%;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        .list-section h2 {
+            font-size: 45px;
+            margin-bottom: 20px;
+            color: #ff1493;
+        }
+
+        .list-section ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 28px;
+        }
+
+        .list-section li {
+            margin: 10px 0;
+        }
+
+        /* Floating animation */
+        .floating {
+            position: absolute;
+            pointer-events: none;
+            animation: float linear forwards;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-150px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* CSS hearts */
+        .heart {
+            position: relative;
+            width: 50px;
+            height: 45px;
+        }
+
+        .heart:before,
+        .heart:after {
+            position: absolute;
+            content: "";
+            left: 25px;
+            top: 0;
+            width: 25px;
+            height: 40px;
+            background: #ff8ab9;
+            border-radius: 25px 25px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Gift opening screen -->
+    <div id="gift-screen" onclick="openGift()">
+        <div class="ribbon ribbon-vertical"></div>
+        <div class="ribbon ribbon-horizontal"></div>
+        <div class="bow"></div>
+        <div id="tap-text">Tap anywhere to unwrap your gift! 🎁</div>
+    </div>
+
+    <!-- Main website -->
+    <div id="main-content">
+        <h1>HAPPY BIRTHDAY KAIRAVIII!!!!!</h1>
+
+        <div class="decorative-lilies">
+            <img src="https://www.pngall.com/wp-content/uploads/5/Lily-Flower-PNG.png" alt="Lily">
+            <img src="https://www.pngall.com/wp-content/uploads/5/Lily-Flower-PNG.png" alt="Lily">
+        </div>
+
+        <!-- Video spot -->
+        <div id="video-container">
+            <video controls autoplay loop muted playsinline>
+                <source src="birthday.mp4.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+
+        <!-- Minimal list -->
+        <div class="list-section">
+            <h2>kairavi</h2>
+            <ul>
+                <li>-is cute asf</li>
+                <li>-is sweet asf</li>
+                <li>-is beautiful asf</li>
+                <li>-is kind asf</li>
+                <li>-is caring asf</li>
+                <li>-is hot asf</li>
+                <li>-is slim asf</li>
+                <li>-is short asf</li>
+                <li>-is strong asf</li>
+                <li>-does alot of work</li>
+                <li>-ghosts me alot</li>
+                <li>-doesn't cry</li>
+                <li>-has huge biceps</li>
+                <li>-loves lillies</li>
+                <li>-has the prettiest eyes</li>
+                <li>-loves brookies</li>
+                <li>-is very rich</li>
+                <li>-has the most delightful laugh</li>
+                <li>-usually ghosts me</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            // Animate bow spin + grow
+            document.querySelector('.bow').style.transform = 'translate(-50%, -50%) scale(1.8) rotate(720deg)';
+
+            // Animate ribbons flying off
+            document.querySelector('.ribbon-vertical').style.transform = 'translateX(-50%) translateX(-200vw)';
+            document.querySelector('.ribbon-vertical').style.opacity = '0';
+            document.querySelector('.ribbon-horizontal').style.transform = 'translateY(-50%) translateY(200vh)';
+            document.querySelector('.ribbon-horizontal').style.opacity = '0';
+
+            // Fade out whole gift screen
+            setTimeout(() => {
+                document.getElementById('gift-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('gift-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    startFloatingElements();
+                }, 1500);
+            }, 1500);
+        }
+
+        const lilyUrl = 'https://www.pngall.com/wp-content/uploads/5/Lily-Flower-PNG.png';
+
+        function createHeart() {
+            let el = document.createElement('div');
+            el.className = 'floating heart';
+            let scale = Math.random() * 0.6 + 0.4;
+            el.style.transform = `scale(${scale})`;
+            el.style.left = Math.random() * 100 + 'vw';
+            let duration = Math.random() * 8 + 12;
+            el.style.animationDuration = duration + 's';
+            el.style.opacity = Math.random() * 0.3 + 0.3;
+            document.body.appendChild(el);
+
+            setTimeout(() => el.remove(), duration * 1000 + 1000);
+        }
+
+        function createLily() {
+            let el = document.createElement('img');
+            el.src = lilyUrl;
+            el.className = 'floating';
+            el.style.width = Math.random() * 40 + 50 + 'px';
+            el.style.left = Math.random() * 100 + 'vw';
+            let duration = Math.random() * 15 + 30;
+            el.style.animationDuration = duration + 's';
+            el.style.opacity = '0.4';
+            document.body.appendChild(el);
+
+            setTimeout(() => el.remove(), duration * 1000 + 1000);
+        }
+
+        function startFloatingElements() {
+            setInterval(createHeart, 600);  // New heart every ~0.6s
+            setInterval(createLily, 6000);  // New lily every ~6s
+            // Initial burst
+            for (let i = 0; i < 15; i++) createHeart();
+            for (let i = 0; i < 3; i++) createLily();
+        }
+    </script>
+</body>
+</html>
